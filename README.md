@@ -41,7 +41,7 @@ No credits, no subscriptions, no data sent anywhere. Unlimited talking.
 python voice_assistant.py
 ```
 Speak when it says "Listening...", pause, and it answers out loud.
-Say "goodbye" (or press Ctrl+C) to stop.
+Say "goodbye", "bye", "stop", "exit" or "quit" (or press Ctrl+C) to stop.
 
 ## Test the brain without a mic
 
@@ -78,4 +78,4 @@ At the top of `voice_assistant.py`:
 3. `ask_ollama()` sends the text (plus the last few messages for context)
    to the local Ollama model, which writes a short reply.
 4. `speak()` turns the reply into speech with Piper and plays it.
-5. The loop repeats until you say goodbye.
+5. The loop repeats until you say one of the exit words above.
