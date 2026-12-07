@@ -90,3 +90,8 @@ At the top of `voice_assistant.py`:
 - `requirements.txt` — Python packages to install.
 - `voices/` — the Piper voice files (`.onnx` + `.onnx.json`), downloaded in Setup step 3.
 
+
+## Change the voice
+
+Other free Piper voices are available at the same Hugging Face location as in Setup step 3 (https://huggingface.co/rhasspy/piper-voices). Download the `.onnx` and `.onnx.json` files for the voice you want into the `voices/` folder, then change `VOICE_PATH` at the top of `voice_assistant.py` to match the new file.
+
