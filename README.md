@@ -95,3 +95,14 @@ At the top of `voice_assistant.py`:
 
 Other free Piper voices are available at the same Hugging Face location as in Setup step 3 (https://huggingface.co/rhasspy/piper-voices). Download the `.onnx` and `.onnx.json` files for the voice you want into the `voices/` folder, then change `VOICE_PATH` at the top of `voice_assistant.py` to match the new file.
 
+
+## How the mic listening works
+
+When Nova is listening, it records from your default microphone in short chunks and watches how loud each chunk is:
+
+- It stops about 1.2 seconds after you go quiet -- that pause is how it knows you finished speaking.
+- It listens for up to 30 seconds at a time, then transcribes what it heard.
+- If it only hears background noise and no speech, it ignores that round and keeps listening instead of bothering the model.
+- It records in mono at 16,000 samples per second.
+
+While it listens it prints `Listening... (speak, then pause)`, and after transcribing it prints what it heard as `You: ...`.
