@@ -131,3 +131,16 @@ and then stops. To fix it:
 2. Start the assistant again.
 
 If instead it says `Ollama doesn't have the model '...'`, the server is running but that model has not been downloaded yet -- run `ollama pull <model name>` (with the name from the message) and try again.
+
+## Troubleshooting: Piper voice not found
+
+If the voice file is missing, the assistant prints:
+
+```text
+Voice file not found: voices/en_US-lessac-medium.onnx
+```
+
+and then stops. To fix it:
+
+- Download the voice as described in Setup above: the `.onnx` file and its matching `.onnx.json` file both go in the `voices/` folder. Both files are needed.
+- Or, if you only want to test the brain without any voice, run with `python voice_assistant.py --text` instead -- in text mode the voice file is not needed at all.
