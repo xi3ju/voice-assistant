@@ -116,3 +116,18 @@ Nova uses the model named in the `MODEL` setting at the top of `voice_assistant.
 3. Start the assistant again. It will use the new model from then on.
 
 If the model you named has not been downloaded, the assistant prints a message telling you to download it with `ollama pull <model name>` and then stops when you first ask it something -- so download it first and retry.
+
+## Troubleshooting: Ollama is not running
+
+If the assistant cannot reach Ollama, it prints:
+
+```text
+Could not reach Ollama. Is it running?
+```
+
+and then stops. To fix it:
+
+1. Run `ollama pull llama3.2:1b` in a terminal. That command also starts the Ollama server if it is not running.
+2. Start the assistant again.
+
+If instead it says `Ollama doesn't have the model '...'`, the server is running but that model has not been downloaded yet -- run `ollama pull <model name>` (with the name from the message) and try again.
