@@ -4,6 +4,12 @@ Talk to an AI out loud, and it talks back. Everything runs on your own PC:
 mic → **faster-whisper** (listens) → **Ollama** (thinks) → **Piper** (speaks).
 No credits, no subscriptions, no data sent anywhere. Unlimited talking.
 
+## System requirements
+
+- Windows PC with a microphone and speakers
+- About 1.5–2 GB of RAM while Ollama is running the `llama3.2:1b` model
+- Ollama unloads the model after about 5 minutes idle, freeing the RAM; quit Ollama completely from the system tray icon to free it sooner
+
 ## Setup (once, on your Windows PC)
 
 **1. Install Ollama** (the local AI brain)
