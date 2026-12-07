@@ -144,3 +144,12 @@ and then stops. To fix it:
 
 - Download the voice as described in Setup above: the `.onnx` file and its matching `.onnx.json` file both go in the `voices/` folder. Both files are needed.
 - Or, if you only want to test the brain without any voice, run with `python voice_assistant.py --text` instead -- in text mode the voice file is not needed at all.
+
+## How replies are kept short
+
+Replies are spoken out loud, so the assistant is set up to answer briefly:
+
+- Its instructions (the system prompt in `voice_assistant.py`) tell it to answer in 1 or 2 short sentences only, and never to use markdown, lists, bullet points, or symbols.
+- Each reply is capped at about 120 tokens, so it cannot ramble on.
+- If a reply is cut off mid-sentence, the assistant trims it back to the last complete sentence instead of speaking a half-finished line.
+- If it does not know something, its instructions tell it to say so in one line.
