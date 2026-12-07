@@ -106,3 +106,13 @@ When Nova is listening, it records from your default microphone in short chunks 
 - It records in mono at 16,000 samples per second.
 
 While it listens it prints `Listening... (speak, then pause)`, and after transcribing it prints what it heard as `You: ...`.
+
+## How to change the Ollama model
+
+Nova uses the model named in the `MODEL` setting at the top of `voice_assistant.py` (it starts out as `llama3.2:1b`). To use a different one:
+
+1. Download the model first: `ollama pull <model name>` -- for example `ollama pull qwen2.5:3b`.
+2. Open `voice_assistant.py` and change the `MODEL = "..."` line to that model's name.
+3. Start the assistant again. It will use the new model from then on.
+
+If the model you named has not been downloaded, the assistant prints a message telling you to download it with `ollama pull <model name>` and then stops when you first ask it something -- so download it first and retry.
