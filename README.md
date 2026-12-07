@@ -1,18 +1,18 @@
-# Voice Assistant â free, local, no accounts, no API keys
+# Voice Assistant Ã¢ÂÂ free, local, no accounts, no API keys
 
 Talk to an AI out loud, and it talks back. Everything runs on your own PC:
-mic â **faster-whisper** (listens) â **Ollama** (thinks) â **Piper** (speaks).
+mic Ã¢ÂÂ **faster-whisper** (listens) Ã¢ÂÂ **Ollama** (thinks) Ã¢ÂÂ **Piper** (speaks).
 No credits, no subscriptions, no data sent anywhere. Unlimited talking.
 
 ## System requirements
 
 - Windows PC with a microphone and speakers
-- About 1.5â2 GB of RAM while Ollama is running the `llama3.2:1b` model
+- About 1.5Ã¢ÂÂ2 GB of RAM while Ollama is running the `llama3.2:1b` model
 - Ollama unloads the model after about 5 minutes idle, freeing the RAM; quit Ollama completely from the system tray icon to free it sooner
 
 ## Privacy
 
-Everything runs on your own PC — no accounts, no API keys, no credits, and no audio or text is sent anywhere. Faster-whisper, Ollama and Piper all run locally, and the voice files live in `voices/` on your PC.
+Everything runs on your own PC â no accounts, no API keys, no credits, and no audio or text is sent anywhere. Faster-whisper, Ollama and Piper all run locally, and the voice files live in `voices/` on your PC.
 
 ## Setup (once, on your Windows PC)
 
@@ -34,10 +34,10 @@ Everything runs on your own PC — no accounts, no API keys, no credits, and no 
 
 **3. Download the voice**
 - Make a folder called `voices` inside the project folder.
-- Download these two files into it (right-click â Save link as):
+- Download these two files into it (right-click Ã¢ÂÂ Save link as):
   - https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx
   - https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json
-- Other free voices live in the same place if you want a different one â
+- Other free voices live in the same place if you want a different one Ã¢ÂÂ
   change `VOICE_PATH` at the top of `voice_assistant.py` to match.
 
 **4. Run it**
@@ -58,21 +58,21 @@ Useful for checking that Ollama works before sorting out the microphone.
 ## Make it yours
 
 At the top of `voice_assistant.py`:
-- `ASSISTANT_NAME` â what it calls itself (default "Nova").
-- `MODEL` â the Ollama model. `llama3.2:1b` is small and fast; if your PC
+- `ASSISTANT_NAME` Ã¢ÂÂ what it calls itself (default "Nova").
+- `MODEL` Ã¢ÂÂ the Ollama model. `llama3.2:1b` is small and fast; if your PC
   handles it, try `qwen2.5:3b` for smarter answers
   (`ollama pull qwen2.5:3b` first).
-- `SYSTEM_PROMPT` â its personality and how long its answers are.
+- `SYSTEM_PROMPT` Ã¢ÂÂ its personality and how long its answers are.
 
 ## Troubleshooting
 
-- **"Could not reach Ollama"** â Ollama isn't running. Run
+- **"Could not reach Ollama"** Ã¢ÂÂ Ollama isn't running. Run
   `ollama pull llama3.2:1b` again (it starts the server), then retry.
-- **"Voice file not found"** â the two voice files aren't in `voices/`.
+- **"Voice file not found"** Ã¢ÂÂ the two voice files aren't in `voices/`.
   Check the names match exactly, ending in `.onnx` and `.onnx.json`.
-- **It hears nothing** â check the mic is the default input device in
-  Windows Settings â Sound, and that no other app is using it.
-- **Slow first answer** â the first run downloads models and loads them;
+- **It hears nothing** Ã¢ÂÂ check the mic is the default input device in
+  Windows Settings Ã¢ÂÂ Sound, and that no other app is using it.
+- **Slow first answer** Ã¢ÂÂ the first run downloads models and loads them;
   after that, replies take a couple of seconds on CPU.
 
 ## How it works
@@ -83,3 +83,10 @@ At the top of `voice_assistant.py`:
    to the local Ollama model, which writes a short reply.
 4. `speak()` turns the reply into speech with Piper and plays it.
 5. The loop repeats until you say one of the exit words above.
+
+## Files
+
+- `voice_assistant.py` — the whole assistant: listen, transcribe, ask Ollama, speak.
+- `requirements.txt` — Python packages to install.
+- `voices/` — the Piper voice files (`.onnx` + `.onnx.json`), downloaded in Setup step 3.
+
