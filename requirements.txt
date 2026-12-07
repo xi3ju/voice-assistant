@@ -1,0 +1,6 @@
+# Voice assistant — everything runs on your PC, no accounts or keys.
+faster-whisper   # speech to text (listens)
+ollama           # talks to the local Ollama AI (thinks)
+piper-tts        # text to speech (speaks)
+sounddevice      # microphone + speakers
+numpy            # audio maths
