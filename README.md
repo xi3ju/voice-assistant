@@ -1,18 +1,22 @@
-# Voice Assistant Ã¢ÂÂ free, local, no accounts, no API keys
+# Local Voice Assistant
+
+[Python entry point](voice_assistant.py) · [Dependencies](requirements.txt)
+
+A local speech-to-text, language-model and text-to-speech pipeline. Model and voice downloads require internet access during setup; operation is intended to use local models.
 
 Talk to an AI out loud, and it talks back. Everything runs on your own PC:
-mic Ã¢ÂÂ **faster-whisper** (listens) Ã¢ÂÂ **Ollama** (thinks) Ã¢ÂÂ **Piper** (speaks).
-No credits, no subscriptions, no data sent anywhere. Unlimited talking.
+mic → **faster-whisper** (listens) → **Ollama** (thinks) → **Piper** (speaks).
+No paid API is required for the documented local configuration.
 
 ## System requirements
 
 - Windows PC with a microphone and speakers
-- About 1.5Ã¢ÂÂ2 GB of RAM while Ollama is running the `llama3.2:1b` model
+- The project estimates about 1.5–2 GB of RAM while Ollama is running the `llama3.2:1b` model
 - Ollama unloads the model after about 5 minutes idle, freeing the RAM; quit Ollama completely from the system tray icon to free it sooner
 
 ## Privacy
 
-Everything runs on your own PC â no accounts, no API keys, no credits, and no audio or text is sent anywhere. Faster-whisper, Ollama and Piper all run locally, and the voice files live in `voices/` on your PC.
+The default configuration is intended to process audio and text on your own PC; model downloads require network access. Faster-whisper, Ollama and Piper all run locally, and the voice files live in `voices/` on your PC.
 
 ## Setup (once, on your Windows PC)
 
@@ -34,10 +38,10 @@ Everything runs on your own PC â no accounts, no API keys, no credits, and 
 
 **3. Download the voice**
 - Make a folder called `voices` inside the project folder.
-- Download these two files into it (right-click Ã¢ÂÂ Save link as):
+- Download these two files into it (right-click → Save link as):
   - https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx
   - https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json
-- Other free voices live in the same place if you want a different one Ã¢ÂÂ
+- Other free voices live in the same place if you want a different one —
   change `VOICE_PATH` at the top of `voice_assistant.py` to match.
 
 **4. Run it**
@@ -58,21 +62,21 @@ Useful for checking that Ollama works before sorting out the microphone.
 ## Make it yours
 
 At the top of `voice_assistant.py`:
-- `ASSISTANT_NAME` Ã¢ÂÂ what it calls itself (default "Nova").
-- `MODEL` Ã¢ÂÂ the Ollama model. `llama3.2:1b` is small and fast; if your PC
+- `ASSISTANT_NAME` — what it calls itself (default "Nova").
+- `MODEL` — the Ollama model. `llama3.2:1b` is small and fast; if your PC
   handles it, try `qwen2.5:3b` for smarter answers
   (`ollama pull qwen2.5:3b` first).
-- `SYSTEM_PROMPT` Ã¢ÂÂ its personality and how long its answers are.
+- `SYSTEM_PROMPT` — its personality and how long its answers are.
 
 ## Troubleshooting
 
-- **"Could not reach Ollama"** Ã¢ÂÂ Ollama isn't running. Run
+- **"Could not reach Ollama"** — Ollama isn't running. Run
   `ollama pull llama3.2:1b` again (it starts the server), then retry.
-- **"Voice file not found"** Ã¢ÂÂ the two voice files aren't in `voices/`.
+- **"Voice file not found"** — the two voice files aren't in `voices/`.
   Check the names match exactly, ending in `.onnx` and `.onnx.json`.
-- **It hears nothing** Ã¢ÂÂ check the mic is the default input device in
-  Windows Settings Ã¢ÂÂ Sound, and that no other app is using it.
-- **Slow first answer** Ã¢ÂÂ the first run downloads models and loads them;
+- **It hears nothing** — check the mic is the default input device in
+  Windows Settings → Sound, and that no other app is using it.
+- **Slow first answer** — the first run downloads models and loads them;
   after that, replies take a couple of seconds on CPU.
 
 ## How it works
